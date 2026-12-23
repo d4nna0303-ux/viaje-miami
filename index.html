@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viaje Miami día a día</title>
+<meta name="claude:search" content="Planificador de viaje día a día para una familia de cuatro: Miami, crucero a Key West y Bahamas, compras en Sawgrass y Miami Beach. Se elige el día y se ve el horario, los restaurantes, el transporte, los pagos y cuánto queda para antojos, todo con impuestos y propinas incluidos. Diseño de colores de mar y coral, con pestañas de días y un resumen del presupuesto total.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04212f);--ink:light-dark(#0b2230,#e8f4f7);--sea:light-dark(#00405f,#0a5a80);--aqua:light-dark(#d3f1f4,#0b3a4c);--coral:light-dark(#e8503a,#ff7a63);--mute:light-dark(#4d6672,#9fbcc6);--line:light-dark(#dce8ec,#16465a);--card:light-dark(#f4fafb,#072c3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#fff;padding:22px 0 0}
+header small{opacity:.85;font-size:14px}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:800;margin:4px 0 16px}
+nav{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 14px;max-width:1240px;margin:0 auto}
+nav button{flex:none;scroll-snap-align:start;min-height:56px;border:0;border-radius:14px;padding:6px 14px;background:rgba(255,255,255,.12);color:#fff;font:inherit;cursor:pointer;text-align:left}
+nav button b{display:block;font-size:18px;line-height:1.1}
+nav button span{font-size:13px;opacity:.85}
+nav button[aria-pressed=true]{background:#fff;color:#00405f}
+nav button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+</style>
+<header>
+  <div class="wrap">
+    <small>Familia · 4 personas · 21 al 29 de enero de 2027 · presupuesto $8.707 (30 millones de pesos)</small>
+    <h1>¿En qué día estamos?</h1>
+  </div>
+  <nav id="tabs" aria-label="Días del viaje"></nav>
+</header>
+
+<style>
+#hero{background:var(--aqua);padding:26px 0}
+#hero .g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:760px){#hero .g{grid-template-columns:minmax(0,1fr)}}
+#hero h2{font-size:clamp(32px,5vw,50px);font-weight:800}
+#hero .sub{color:var(--mute);margin-top:6px;font-size:17px}
+.sleep{margin-top:14px;font-size:15px}
+.sleep b{color:var(--sea)}
+.tot{background:var(--sea);color:#fff;border-radius:18px;padding:18px 20px}
+.tot .big{font-size:clamp(30px,5vw,42px);font-weight:800;line-height:1}
+.tot .lab{font-size:14px;opacity:.85}
+.bars{margin-top:14px;display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:10px;border-radius:5px;background:#7fd6e0}
+.bar i.c{background:var(--coral)}
+.antojo{margin-top:14px;background:#fff;color:#0b2230;border-radius:14px;padding:12px 14px}
+.antojo b{font-size:24px;color:#e8503a}
+.antojo small{display:block;color:#4d6672;font-size:13px}
+</style>
+<section id="hero"><div class="wrap g">
+  <div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div><div class="sleep" id="dSleep"></div></div>
+  <div class="tot" id="dTot"></div>
+</div></section>
+
+<style>
+#plan{padding:26px 0}
+#plan .g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){#plan .g{grid-template-columns:minmax(0,1fr)}}
+#plan h3{font-size:22px;margin-bottom:10px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl .t{font-weight:800;color:var(--sea);font-size:15px}
+.tl .h{font-weight:600}
+.tl .d{color:var(--mute);font-size:15px}
+.tl .m{text-align:right;font-weight:800;white-space:nowrap;font-size:15px}
+.tl .m small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.free{color:#0a8a5a}
+.pp{margin-top:6px;font-size:14px;background:var(--aqua);border-radius:10px;padding:6px 10px}
+.rl{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:6px;font-weight:600;font-size:13px;color:var(--mute)}
+.rl input{width:5.6em;min-height:44px;font:600 16px Figtree,sans-serif;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:right}
+.rl input:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
+.rl.wide{justify-content:flex-start;color:#4d6672;margin-top:10px}
+.rl.wide input{background:#fff;color:#0b2230;border-color:#cfe0e6}
+.df{display:block;font-size:13px;font-weight:800}.df.over{color:var(--coral)}.df.ok{color:#0a8a5a}
+.shop{margin-top:22px}.shop h3{margin-bottom:4px}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:10px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.pc h4{margin:0;font-size:18px}.pc .sm{font-size:14px;color:var(--mute)}
+.pc .hoy{font-size:26px;font-weight:800;margin:4px 0}
+.pc .row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.pc input{min-height:44px;font:16px Figtree,sans-serif;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.pc input.amt{width:6.5em}.pc input.what{flex:1 1 8em}
+.pc button{min-height:44px;border:0;border-radius:10px;padding:0 14px;background:var(--sea);color:#fff;font:700 15px Figtree,sans-serif;cursor:pointer}
+.pc button:focus-visible,.pc input:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding:0;list-style:none}
+.chips li{background:var(--aqua);border-radius:20px;padding:4px 4px 4px 12px;font-size:14px;display:flex;align-items:center;gap:4px}
+.chips button{min-height:32px;width:32px;padding:0;border-radius:50%;background:transparent;color:var(--ink);font-size:18px}
+.pc .over{color:var(--coral);font-weight:800}.pc .ok{color:#0a8a5a;font-weight:800}
+.stt{margin-top:8px;font-weight:800;font-size:15px}.stt.over{color:#ffb4a6}.stt.ok{color:#9ff0c9}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--aqua);margin-right:6px;font-weight:600}
+.tag.c{background:var(--coral);color:#fff}
+@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr) auto}.tl .t{grid-column:1/-1}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:4px 0}
+.box.warn{border-color:var(--coral)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<section id="plan"><div class="wrap g">
+  <div><h3>Lo que hacen hoy</h3><ul class="tl" id="dList"></ul><div id="dShop"></div><p class="note" id="dNote"></p></div>
+  <aside id="dSide"></aside>
+</div></section>
+
+<style>
+#sum{padding:26px 0 40px;display:none}
+#sum h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:14px}
+#sum .g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){#sum .g{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.k td{font-weight:800;font-size:17px;border-top:2px solid var(--ink)}
+tr.a td{color:var(--coral);font-weight:800}
+</style>
+<section id="sum"><div class="wrap">
+  <h2>El viaje completo cuadra en $8.707</h2>
+  <div class="g">
+    <div><table id="sTab"><thead></thead><tbody></tbody></table>
+    <p class="note">Precios de restaurantes con comida, una bebida sin alcohol, impuesto y propina del 20 %. Todo en dólares, con el dólar a 3.442 pesos. Ubers y restaurantes son estimados; los hoteles, el crucero y el wifi son valores reales de las reservas. La "Plata libre" es lo que queda después de todo lo demás: antojos e imprevistos en una sola bolsa.</p></div>
+    <div id="sSide"></div>
+  </div>
+</div></section>
+
+<script>
+{
+const TRM=3442, TOTAL=30000000, COLCHON=400000;
+const f=n=>'$'+Math.round(n/TRM).toLocaleString('es-CO');
+const u=n=>'$'+Math.round(n);
+
+// k: comida | uber | gratis | hotel | compras | propinas | bebidas | info
+// usd para restaurantes; cop para lo demás. plan:true = plan B, no se suma.
+const days=[
+{id:'d21',n:'Jue 21',s:'Llegada',title:'Jueves 21 · Llegamos a Miami',sub:'Aterrizan a las 9:40 p. m. y duermen al lado del aeropuerto.',sleep:'Wyndham Garden Miami Airport · 4909 NW 36th St · confirmación 6956024199093364059',
+ items:[
+ {t:'Antes',k:'info',h:'Preguntas de salud en la app de Celebrity',d:'Se responden el mismo 21. Sin eso no los dejan embarcar.'},
+ {t:'9:40 p. m.',k:'info',h:'Aterrizan en MIA',d:'Migración y maletas. Pasaporte con visa a la mano.'},
+ {t:'10:30',k:'gratis',h:'Shuttle gratis del Wyndham',d:'Nivel 1 de llegadas, puertas 1, 2, 3, 4, 7, 15, 20, 23, 24 o 28. Pasa cada hora, el último a las 11 p. m. Se sigue en rastrearmyshuttle.com.'},
+ {t:'Plan B',k:'uber',plan:true,h:'Uber XL al hotel',d:'Solo si pierden el shuttle de las 11 p. m. Sale de la plata libre.',cop:86000},
+ {t:'11:00',k:'hotel',paid:true,h:'Check-in Wyndham',d:'Ya pagado por Booking. Preguntar si guardan las maletas mañana en la mañana.',cop:476620},
+ {t:'Noche',k:'info',h:'Snack antes de dormir',d:'Si tienen hambre, sale de los antojos del día.'}],
+ bring:['Pasaportes con visa','Confirmación del Wyndham','Tarjeta de crédito de tu mamá','Celular con eSIM activa']},
+{id:'d22',n:'Vie 22',s:'Calle 8 + barco',title:'Viernes 22 · Calle 8 y embarque',sub:'Desayuno cubano, compras baratas en Sedano\'s y al barco.',sleep:'Celebrity Reflection · cabinas GTY · reservas #4220735 y #4207298',
+ items:[
+ {t:'8:00',k:'info',h:'Check-out y maletas en recepción',d:'Las recogen a las 11:30.'},
+ {t:'8:15',k:'uber',h:'Uber a Party Cake Bakery',d:'1356 SW 8th St, ~15 min.',cop:62000},
+ {t:'8:30',k:'comida',pp:[6,3,'m'],h:'Desayuno en Party Cake Bakery',d:'Pastelitos, empanadas y café cubano. Se pide en mostrador.',usd:45},
+ {t:'9:30',k:'gratis',h:'Calle 8 y Parque del Dominó',d:'Caminando.'},
+ {t:'10:30',k:'uber',h:'Trolley gratis o Uber a Sedano\'s',d:'Trolley de Little Havana hacia el oeste, bajar en la avenida 23. El Uber queda presupuestado por si acaso.',cop:28000},
+ {t:'10:45',k:'bebidas',h:'Compras en Sedano\'s',d:'2425 SW 8th St. Agua, gaseosas y snacks empacados para el barco.',usd:40},
+ {t:'11:30',k:'uber',h:'Uber al Wyndham por las maletas',d:'',cop:62000},
+ {t:'12:30',k:'uber',h:'Uber XL a Port Everglades',d:'Fort Lauderdale, ~40 min.',cop:240000},
+ {t:'1:30 p. m.',k:'info',h:'Llegan a la terminal',d:'Pasaportes, pase de abordar y etiquetas en las maletas. Pedir silla de ruedas para la abuela.'},
+ {t:'2:30',k:'gratis',h:'Almuerzo en el bufé Oceanview',d:'Incluido en el crucero. Registrar una tarjeta de crédito en cada cabina, desocupar el minibar y pedir hielo.'},
+ {t:'4:00',k:'info',h:'Zarpa el barco',d:''},
+ {t:'8:30',k:'gratis',h:'Cena en el restaurante principal',d:'Incluida.'},
+ {t:'Hoy',k:'propinas',h:'Propinas del crucero',d:'Las cargan solas a la cuenta de cada cabina.',usd:78},
+ {t:'Hoy',k:'bebidas',h:'Bebidas a bordo',d:'Parte del presupuesto de bebidas del barco.',cop:92000}],
+ bring:['Pasaportes','Pase de abordar impreso o en el celular','Etiquetas de maletas puestas','Medicinas en el morral','Vestido de baño en el morral (las maletas llegan tarde a la cabina)']},
+{id:'d23',n:'Sáb 23',s:'Key West',title:'Sábado 23 · Key West',sub:'El barco está de 8:00 a. m. a 5:00 p. m. Todos a bordo antes de las 4:30.',sleep:'Celebrity Reflection',
+ items:[
+ {t:'7:00',k:'gratis',h:'Desayuno en el bufé',d:'Incluido.'},
+ {t:'8:30',k:'info',h:'Bajan del barco',d:'Pasaporte y SeaPass.'},
+ {t:'8:45',k:'gratis',h:'Duval Street',d:'Caminando.'},
+ {t:'10:00',k:'gratis',h:'Foto en el Southernmost Point',d:'Temprano, antes de que se haga fila.'},
+ {t:'10:45',k:'gratis',h:'Duval Loop al Puerto Histórico',d:'Bus gratis cada 20 minutos. Se sigue en kwtransit.com.'},
+ {t:'Plan B',k:'uber',plan:true,h:'Taxi o pedicab',d:'Si el Duval Loop no pasa. Sale de la plata libre.',cop:69000},
+ {t:'11:30',k:'comida',pp:[29,4,'s'],h:'Almuerzo en Conch Republic Seafood Company',d:'631 Greene St. Ellos: conch chowder, conch fritters o pescado del día. Tú: carne, pollo o hamburguesa.',usd:170},
+ {t:'1:00',k:'info',h:'Souvenirs y key lime pie',d:'La key lime pie (~$8 la porción) sale de los antojos del día.'},
+ {t:'4:30',k:'info',h:'Todos a bordo',d:''},
+ {t:'8:30',k:'gratis',h:'Cena en el restaurante principal',d:'Incluida.'},
+ {t:'Hoy',k:'propinas',h:'Propinas del crucero',d:'',usd:78},
+ {t:'Hoy',k:'bebidas',h:'Bebidas a bordo',d:'',cop:92000}],
+ bring:['Pasaporte','SeaPass','Bloqueador y gorra','Agua del barco','Tarjeta de crédito']},
+{id:'d24',n:'Dom 24',s:'Bahamas',title:'Domingo 24 · Freeport, Bahamas',sub:'El barco está de 8:00 a. m. a 5:00 p. m. Mañana de playa, almuerzo en el barco.',sleep:'Celebrity Reflection · última noche',
+ items:[
+ {t:'7:00',k:'gratis',h:'Desayuno fuerte en el bufé',d:'Incluido.'},
+ {t:'8:45',k:'uber',h:'Shuttle a Lucaya, ida y vuelta',d:'$10–12 por persona. Sale de la fila de transporte del muelle.',cop:152000},
+ {t:'9:30',k:'gratis',h:'Playa en Lucaya Beach',d:'Llevar la toalla del barco.'},
+ {t:'11:00',k:'gratis',h:'Paseo por Port Lucaya Marketplace',d:'Domingo: algunos locales pueden estar cerrados.'},
+ {t:'12:15',k:'info',h:'Shuttle de vuelta',d:''},
+ {t:'1:00',k:'gratis',h:'Almuerzo en el barco',d:'Incluido.'},
+ {t:'Tarde',k:'gratis',h:'Piscina y descanso',d:''},
+ {t:'8:30',k:'gratis',h:'Cena en el restaurante principal',d:'Incluida.'},
+ {t:'Noche',k:'info',h:'Maletas afuera de la cabina',d:'Antes de dormir. Revisar la cuenta del barco en la app o la TV.'},
+ {t:'Hoy',k:'propinas',h:'Propinas del crucero',d:'',usd:78},
+ {t:'Hoy',k:'bebidas',h:'Bebidas a bordo',d:'',cop:91000}],
+ bring:['Pasaporte','SeaPass','Vestido de baño y toalla del barco','Bloqueador','Snacks empacados (no fruta ni carne)','Dólares en efectivo']},
+{id:'d25',n:'Lun 25',s:'Sawgrass',title:'Lunes 25 · Desembarque y Sawgrass',sub:'Bajan temprano y el resto del día es de compras.',sleep:'DoubleTree by Hilton Sawgrass · confirmación 82282971',
+ items:[
+ {t:'7:00',k:'gratis',h:'Desayuno en el bufé del barco',d:'Incluido.'},
+ {t:'8:00',k:'info',h:'Desembarque',d:'Con silla de ruedas para la abuela. Recogen las maletas en la terminal.'},
+ {t:'9:00',k:'uber',h:'Uber XL al DoubleTree Sawgrass',d:'',cop:190000},
+ {t:'10:00',k:'compras',people:true,h:'Sawgrass Mills',d:'Dejan las maletas en recepción y cruzan. En Guest Services preguntar por silla de ruedas o scooter.',cop:1500000},
+ {t:'12:30',k:'comida',pp:[30,4,'s'],h:'Almuerzo en Rainforest Cafe',d:'Dentro del mall. Decorado como una selva, con animales que se mueven y tormentas falsas. Hamburguesas, pastas, pollo.',usd:175},
+ {t:'3:30',k:'hotel',h:'Check-in DoubleTree',d:'Se pagan las 2 noches aquí. Va tu mamá con pasaporte y tarjeta.',cop:1551000},
+ {t:'4:00',k:'info',h:'Descanso',d:''},
+ {t:'6:30',k:'comida',pp:[30,4,'s'],h:'Cena en The Cheesecake Factory',d:'2612 Sawgrass Mills Cir, en el Colonnade. Pastas, pollo, carnes, hamburguesas.',usd:175}],
+ bring:['Pasaportes','Tarjeta de crédito','Morral para compras','Zapatos cómodos']},
+{id:'d26',n:'Mar 26',s:'Sawgrass',title:'Martes 26 · Día de compras',sub:'Día completo en el Sawgrass Mills.',sleep:'DoubleTree by Hilton Sawgrass',
+ items:[
+ {t:'8:30',k:'comida',pp:[18,5,'s'],h:'Desayuno en First Watch',d:'12594 W Sunrise Blvd, a ~1 km del hotel (Uber corto o 12 min caminando). Desayuno americano con mesero: pancakes, huevos, french toast, jugos naturales. Abre a las 7.',usd:120},
+ {t:'10:00',k:'compras',people:true,h:'Sawgrass Mills',d:'Dos compran y uno acompaña a la abuela, con punto de encuentro fijo.',cop:2000000},
+ {t:'12:30',k:'comida',pp:[28,4,'s'],h:'Almuerzo en P.F. Chang\'s',d:'1740 Sawgrass Mills Cir, en el mall. Chino: arroz, pollo, carnes, platos para compartir. Abre a las 11.',usd:165},
+ {t:'Hoy',k:'uber',h:'Ubers cortos o Freebee',d:'Freebee Sunrise gratis de 11 a. m. a 10 p. m. El Uber queda por si acaso.',cop:69000},
+ {t:'8:00',k:'comida',pp:[15,4,'m'],h:'Cena en el food court',d:'Rápido y barato después de comprar; equilibra el día con First Watch y P.F. Chang\'s.',usd:80}],
+ bring:['Tarjeta de crédito','Lista de compras','Morral']},
+{id:'d27',n:'Mié 27',s:'Miami Beach',title:'Miércoles 27 · A Miami Beach',sub:'Últimas compras en la mañana y tarde en South Beach.',sleep:'Croydon Miami Beach · 3720 Collins Ave',
+ items:[
+ {t:'8:30',k:'comida',pp:[8,4,'m'],h:'Desayuno en Don Pan Sawgrass',d:'12711 W Sunrise Blvd, al lado del mall. Panadería, se pide en mostrador: rápido antes del check-out.',usd:56},
+ {t:'9:30',k:'compras',h:'Últimas compras',d:'',cop:500000},
+ {t:'11:00',k:'uber',h:'Uber XL al Croydon',d:'~1 hora. Dejan las maletas.',cop:260000},
+ {t:'12:30',k:'gratis',h:'Trolley Collins Express a South Beach',d:'Parada en Collins con calle 43.'},
+ {t:'1:00',k:'comida',pp:[23,4,'s'],h:'Almuerzo en La Mulata',d:'1443 Washington Ave. Cubano: ropa vieja, churrasco, empanadas.',usd:140},
+ {t:'3:00',k:'gratis',h:'Playa y Lincoln Road',d:'Caminando.'},
+ {t:'4:00',k:'hotel',paid:true,h:'Habitación del Croydon',d:'Reservada por Despegar.',cop:1659444},
+ {t:'4:00',k:'hotel',h:'Resort fee en el check-in',d:'Se paga en el hotel. Además retienen un depósito de $100 que devuelven al salir.',cop:274704},
+ {t:'7:30',k:'comida',pp:[16,4,'s'],h:'Cena en Taco Taco',d:'1720 Collins Ave. Tacos, quesadillas, nachos.',usd:105},
+ {t:'9:30',k:'gratis',h:'Trolley de vuelta al hotel',d:'Funciona hasta las 11 p. m.'}],
+ bring:['Pasaporte y tarjeta de tu mamá para el check-in','Vestido de baño','Bloqueador']},
+{id:'d28',n:'Jue 28',s:'Miami',title:'Jueves 28 · Wynwood y Water Taxi',sub:'Día de ciudad, ida y vuelta en barco gratis.',sleep:'Croydon Miami Beach',
+ items:[
+ {t:'7:30',k:'comida',pp:[21,7,'s'],h:'Desayuno en Bon Bouquet Cafe',d:'3865 Indian Creek Dr. El menú ya incluye el 18 % de servicio.',usd:147},
+ {t:'9:00',k:'gratis',h:'Trolley Middle Beach Loop al Water Taxi',d:'Hasta Alton con calle 19, muelle de Sunset Harbour.'},
+ {t:'9:30',k:'gratis',h:'Water Taxi a Bayside',d:'Cada hora hasta las 4:30 y cada 30 minutos hasta las 7:30 p. m.'},
+ {t:'Hoy',k:'uber',h:'Ubers Bayside ↔ Wynwood ↔ Design District',d:'Uber normal, caben los 4.',cop:141000},
+ {t:'11:00',k:'gratis',h:'Murales de Wynwood',d:''},
+ {t:'1:00',k:'comida',pp:[26,4,'s'],h:'Almuerzo en Casa Tua Cucina',d:'Italiano casual, pastas.',usd:155},
+ {t:'3:00',k:'gratis',h:'Design District',d:''},
+ {t:'6:00',k:'gratis',h:'Water Taxi de vuelta',d:'El último sale a las 7:30 p. m.'},
+ {t:'8:00',k:'comida',pp:[28,4,'s'],h:'Cena en The Tavern',d:'En el lobby del Croydon, sin tener que moverse. Hamburguesas, pollo, pastas y pescado.',usd:170}],
+ bring:['Tarjeta de crédito','Bloqueador','Zapatos cómodos','Batería para el celular']},
+{id:'d29',n:'Vie 29',s:'Regreso',title:'Viernes 29 · Regreso',sub:'Desayuno cubano y al aeropuerto.',sleep:'En casa',
+ items:[
+ {t:'7:30',k:'comida',pp:[9,3,'m'],h:'Desayuno en Latin Café',d:'441 W 41st St, ~10 min caminando.',usd:60},
+ {t:'9:00',k:'info',h:'Check-out del Croydon',d:'Les devuelven el depósito de $100.'},
+ {t:'9:15',k:'uber',h:'Uber XL al aeropuerto',d:'Llegar 3 horas antes del vuelo.',cop:160000}],
+ bring:['Pasaportes','Pase de abordar de Emirates','Compras bien empacadas']}
+];
+
+const pre=[
+ ['Vuelos Emirates',6531200,'Pagado'],
+ ['Crucero (2 cabinas)',4758000,'Pagado'],
+ ['Wifi del barco',Math.round(86.97*TRM),'Pagado · orden #269654393'],
+ ['Seguro SPV',490949,'Pagado'],
+ ['eSIM (3, Nomad)',96044,'Pagado']
+];
+const cats={comida:'Comidas',uber:'Transporte',hotel:'Hoteles',compras:'Compras',propinas:'Propinas crucero',bebidas:'Bebidas'};
+const val=i=>i.plan?0:(i.usd?i.usd*TRM:(i.cop||0)); // pesos presupuestados
+const B=i=>val(i)/TRM;                                  // dólares presupuestados
+const has=i=>cats[i.k]&&!i.paid;                         // lleva casilla de gasto real
+days.forEach(d=>d.items.forEach((i,n)=>i.key=d.id+'-'+n));
+
+// presupuesto (fijo, no cambia con lo real)
+const byCat={};
+days.forEach(d=>d.items.forEach(i=>{if(cats[i.k]&&!i.plan)byCat[i.k]=(byCat[i.k]||0)+val(i)}));
+const fixed=pre.reduce((a,p)=>a+p[1],0)+Object.values(byCat).reduce((a,b)=>a+b,0);
+const antojos=Math.max(0,TOTAL-fixed-COLCHON);
+const perDay=antojos/days.length;
+const PD=perDay/TRM, COL=COLCHON/TRM;
+
+// gastos reales: id -> dólares
+let real={};let db=null;let cur='d21';
+const people=[['danna','Danna'],['angela','Angela'],['andres','Andrés'],['maria','María del Carmen']];
+const PP=1000000/TRM; // compras por persona en todo el viaje
+let compras={};try{compras=JSON.parse(localStorage.getItem('comprasUSD')||'{}')}catch(e){}
+const cKey=(d,p)=>d+'-'+p;
+const pSpent=(d,p)=>{const c=compras[cKey(d,p)];if(!c)return null;if(c.total!=null)return c.total;const it=c.items||[];return it.length?it.reduce((a,x)=>a+x.v,0):null};
+const shopDay=d=>{let sum=0,any=false;people.forEach(([p])=>{const v=pSpent(d,p);if(v!=null){any=true;sum+=v}});return {sum,any}};
+const pTotal=p=>days.reduce((a,d)=>a+(pSpent(d.id,p)||0),0);
+try{real=JSON.parse(localStorage.getItem('realUSD')||'{}')}catch(e){}
+const RV=i=>{if(i.people){const s=shopDay(i.key.split('-')[0]);return s.any?s.sum:null}return real[i.key]!=null?real[i.key]:null};
+const R=i=>{const v=RV(i);return v!=null?v:(i.plan?0:B(i))};
+const diff=i=>{const v=RV(i);return v!=null?v-(i.plan?0:B(i)):0};
+const usd=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('es-CO',{maximumFractionDigits:Math.abs(n)<100&&n%1?2:0});
+const $=id=>document.getElementById(id);
+$('tabs').innerHTML=days.map(d=>`<button id="b-${d.id}" data-id="${d.id}"><b>${d.n}</b><span>${d.s}</span></button>`).join('')+`<button id="b-resumen" data-id="resumen"><b>Resumen</b><span>Todo el viaje</span></button>`;
+
+function money(i){
+ if(i.k==='gratis')return '<span class="free">Gratis</span>';
+ if(!i.usd&&!i.cop)return '';
+ const lab=i.paid?'<small>ya pagado</small>':i.plan?'<small>si hace falta</small>':'<small>presupuesto</small>';
+ let h=usd(Math.round(B(i)))+lab;
+ if(i.people){const v=RV(i);h+=`<span class="rl">Real, los 4: <b id="pv-${i.key}">${v!=null?usd(Math.round(v)):'–'}</b></span><span class="df" id="df-${i.key}"></span>`}
+ else if(has(i))h+=`<label class="rl">Real $<input id="r-${i.key}" data-k="${i.key}" type="number" inputmode="decimal" min="0" step="0.01" placeholder="–" value="${real[i.key]!=null?real[i.key]:''}"></label><span class="df" id="df-${i.key}"></span>`;
+ return h;
+}
+const aKey=d=>d.id+'-antojos';
+// antojos: lo que no gastan un día pasa al siguiente
+// bolsa libre: antojos + colchón + todo lo que ahorren (o menos lo que se pasen) en cualquier cosa
+const LIB=antojos/TRM+COL;
+function overAll(){let o=0;days.forEach(d=>d.items.forEach(i=>{if(has(i))o+=diff(i)}));return o}
+function antojoLeft(d){
+ const idx=days.indexOf(d);let before=0;days.slice(0,idx).forEach(x=>before+=real[aKey(x)]!=null?real[aKey(x)]:LIB/days.length); // día sin anotar = se asume que usaron su parte
+ const bolsa=LIB-overAll()-before;const disp=bolsa/(days.length-idx);const spent=real[aKey(d)]||0;
+ return {disp,spent,left:disp-spent,bolsa};
+}
+function dayNums(d){
+ let bud=0,act=0,paid=0;
+ d.items.forEach(i=>{if(!cats[i.k])return;if(i.paid){paid+=B(i);return}bud+=i.plan?0:B(i);act+=R(i)});
+ return {bud,act,paid};
+}
+function paintDay(d){
+ const {bud,act,paid}=dayNums(d);const a=antojoLeft(d);
+ const parts={};d.items.forEach(i=>{if(has(i))parts[i.k]=(parts[i.k]||0)+R(i)});
+ const max=Math.max(a.disp,...Object.values(parts),1);
+ const rows=Object.entries(parts).map(([k,v])=>`<div class="bar"><span>${cats[k]}</span><i style="width:${Math.max(0,v)/max*100}%"></i><b>${usd(Math.round(v))}</b></div>`).join('')+`<div class="bar"><span>Plata libre</span><i class="c" style="width:${Math.max(0,a.disp)/max*100}%"></i><b>${usd(Math.round(a.disp))}</b></div>`;
+ const dd=act-bud;
+ const st=(Object.keys(real).some(k=>k.startsWith(d.id+'-'))||shopDay(d.id).any)?(Math.abs(dd)<0.5?'<div class="stt ok">Vas justo en lo presupuestado</div>':dd>0?`<div class="stt over">Se pasaron ${usd(Math.round(dd))} · sale de la plata libre</div>`:`<div class="stt ok">Ahorraron ${usd(Math.round(-dd))} · pasa a la plata libre</div>`):'';
+ $('dTot').innerHTML=`<div class="lab">Gasto del día, los 4 · con impuestos y propinas</div><div class="big">${usd(Math.round(act+a.disp))}</div><div class="lab">Presupuesto ${usd(Math.round(bud+PD))}${paid?` · más ${usd(Math.round(paid))} ya pagado`:''}</div>${st}<div class="bars">${rows}</div>
+ <div class="antojo"><small>Plata libre para hoy (antojos o lo que quieran)</small><b>${usd(Math.round(a.left/4))}</b> por persona <small>${usd(Math.round(a.left))} los 4 · bolsa libre del viaje: ${usd(Math.round(a.bolsa))}, repartida en los días que faltan. Lo que ahorren en cualquier cosa entra aquí.</small>
+ <label class="rl wide">Gastos libres hoy, los 4: $<input id="r-${aKey(d)}" data-k="${aKey(d)}" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="${real[aKey(d)]!=null?real[aKey(d)]:''}"></label></div>`;
+ d.items.forEach(i=>{const e=$('df-'+i.key);if(!e)return;const x=diff(i);const pv=$('pv-'+i.key);if(pv){const v=RV(i);pv.textContent=v!=null?usd(Math.round(v)):'–'}e.textContent=RV(i)==null?'':Math.abs(x)<0.005?'igual':(x>0?'+':'−')+usd(Math.abs(x)).replace('-','');e.className='df '+(x>0.005?'over':'ok')});
+}
+function showDay(d){
+ $('hero').style.display=$('plan').style.display='';$('sum').style.display='none';
+ $('dTitle').textContent=d.title;$('dSub').textContent=d.sub;
+ $('dSleep').innerHTML='Duermen en: <b></b>';$('dSleep').querySelector('b').textContent=d.sleep;
+ $('dList').innerHTML=d.items.map(i=>`<li><span class="t">${i.t}</span><div><div class="h">${i.k==='comida'?'<span class="tag c">Comida</span>':i.k==='uber'?'<span class="tag">Transporte</span>':''}${i.h}</div>${i.d?`<div class="d">${i.d}</div>`:''}${i.pp?`<div class="pp">Cada uno: plato de hasta <b>~$${i.pp[0]}</b> + bebida <b>~$${i.pp[1]}</b> (precios del menú). ${i.pp[2]==='s'?'El impuesto y la propina del 20 % ya están en el total.':'Se pide en mostrador; el impuesto ya está en el total.'} No incluye entradas, postres ni alcohol.</div>`:''}</div><div class="m">${money(i)}</div></li>`).join('');
+ $('dNote').textContent='Todo en dólares. Restaurantes con comida, una bebida sin alcohol, impuesto y propina del 20 %. Escriban en "Real" lo que de verdad pagaron y la página recalcula el día y la plata libre. Lo marcado "si hace falta" sale de la plata libre.';
+ paintShop(d);
+ const free=d.items.filter(i=>i.k==='gratis').length;
+ $('dSide').innerHTML=`<div class="box"><h3>Lleven hoy</h3><ul>${d.bring.map(b=>`<li>${b}</li>`).join('')}</ul></div>
+ <div class="box"><h3>Gratis hoy</h3><p style="margin:0">${free} cosas del día no cuestan nada: transporte gratis, comidas del barco o paseos caminando.</p></div>
+ <div class="box warn"><h3>Bolsa libre del viaje</h3><p style="margin:0" id="colTxt"></p></div>`;
+ paintDay(d);paintCol();
+}
+function paintShop(d){
+ const box=$('dShop');
+ if(!d.items.some(i=>i.people)){box.innerHTML='';return}
+ box.innerHTML=`<div class="shop"><h3>Compras de cada uno</h3><p class="note" style="margin-top:0">Cada uno tiene ${usd(Math.round(PP))} para todo el viaje. Pueden ir sumando cada compra o poner solo el total del día.</p><div class="pg">${people.map(([p,n])=>{
+  const c=compras[cKey(d.id,p)]||{};const hoy=pSpent(d.id,p)||0;const left=PP-pTotal(p);
+  return `<div class="pc"><h4></h4><div class="hoy">${usd(Math.round(hoy*100)/100)}</div><div class="sm">gastado hoy · <span class="${left<0?'over':'ok'}">${left<0?'se pasó '+usd(Math.round(-left)):'le quedan '+usd(Math.round(left))}</span> de ${usd(Math.round(PP))}</div>
+  <ul class="chips">${(c.items||[]).map((x,j)=>`<li><span class="cx" data-j="${j}"></span><button type="button" aria-label="Quitar" data-del="${p}" data-j="${j}">×</button></li>`).join('')}</ul>
+  <div class="row"><input class="amt" id="a-${d.id}-${p}" type="number" inputmode="decimal" min="0" step="0.01" placeholder="$" aria-label="Valor de la compra"><input class="what" id="w-${d.id}-${p}" type="text" placeholder="qué (opcional)" aria-label="Qué compró"><button type="button" data-add="${p}">Sumar</button></div>
+  <div class="row"><label class="sm" style="display:flex;align-items:center;gap:6px">O total final del día $<input class="amt" id="t-${d.id}-${p}" data-tot="${p}" type="number" inputmode="decimal" min="0" step="0.01" placeholder="–" value="${c.total!=null?c.total:''}"></label></div></div>`}).join('')}</div></div>`;
+ // nombres y descripciones como texto
+ box.querySelectorAll('.pc').forEach((el,k)=>{const p=people[k][0];el.querySelector('h4').textContent=people[k][1];const c=compras[cKey(d.id,p)]||{};el.querySelectorAll('.cx').forEach(sp=>{const x=(c.items||[])[+sp.dataset.j];sp.textContent=usd(x.v)+(x.n?' · '+x.n:'')})});
+}
+function saveShop(k){
+ try{localStorage.setItem('comprasUSD',JSON.stringify(compras))}catch(e){}
+ if(db){const c=compras[k];const ref=db.doc('compras/'+k);(!c||(!(c.items||[]).length&&c.total==null)?ref.delete():ref.set({items:c.items||[],total:c.total??null,t:Date.now()})).catch(()=>{syncMsg='No se pudo guardar en la nube; quedó en este celular.';syncNote()})}
+}
+function afterShop(d){paintShop(d);paintDay(d);paintCol()}
+document.addEventListener('click',e=>{
+ const d=days.find(x=>x.id===cur);if(!d)return;
+ const add=e.target.closest('[data-add]'),del=e.target.closest('[data-del]');
+ if(add){const p=add.dataset.add,a=$('a-'+d.id+'-'+p),w=$('w-'+d.id+'-'+p);const v=Math.round(parseFloat((a.value||'').replace(',','.'))*100)/100;if(!(v>0)){a.focus();return}
+  const k=cKey(d.id,p);const c=compras[k]||{items:[],total:null};c.items=[...(c.items||[]),{v,n:w.value.trim().slice(0,40),t:Date.now()}];compras[k]=c;saveShop(k);afterShop(d);const na=$('a-'+d.id+'-'+p);na&&na.focus()}
+ if(del){const p=del.dataset.del,k=cKey(d.id,p);const c=compras[k];if(!c)return;c.items=(c.items||[]).filter((x,j)=>j!=+del.dataset.j);saveShop(k);afterShop(d)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pc input.amt:not([data-tot]),.pc input.what')){e.preventDefault();e.target.closest('.pc').querySelector('[data-add]').click()}});
+document.addEventListener('change',e=>{
+ const p=e.target.dataset&&e.target.dataset.tot;if(!p)return;const d=days.find(x=>x.id===cur);if(!d)return;
+ const raw=e.target.value.trim();const v=raw===''?null:Math.max(0,Math.round(parseFloat(raw.replace(',','.'))*100)/100);if(raw!==''&&isNaN(v))return;
+ const k=cKey(d.id,p);const c=compras[k]||{items:[],total:null};c.total=v;compras[k]=c;saveShop(k);afterShop(d);
+});
+function trip(){
+ let over=0,aSpent=0;
+ days.forEach(d=>{d.items.forEach(i=>{if(has(i))over+=diff(i)});aSpent+=real[aKey(d)]||0});
+ return {over,aSpent,col:COL-over};
+}
+function paintCol(){
+ const e=$('colTxt');if(!e)return;const t=trip();
+ const left=LIB-t.over-t.aSpent;
+ e.innerHTML=`Quedan <b>${usd(Math.round(left))}</b> de ${usd(Math.round(LIB))}. Es una sola bolsa: antojos, imprevistos y todo lo que ahorren. Sirve para lo que haga falta.`+(left<0?' <b>Se acabó: ya van por encima de los 30 millones.</b>':'');
+}
+function showSum(){
+ $('hero').style.display=$('plan').style.display='none';$('sum').style.display='block';
+ const act={};days.forEach(d=>d.items.forEach(i=>{if(cats[i.k])act[i.k]=(act[i.k]||0)+(i.paid?B(i):R(i))}));
+ const t=trip();
+ const rows=[...pre.map(p=>[p[0],p[1]/TRM,p[1]/TRM]),...Object.keys(cats).filter(k=>byCat[k]!=null||act[k]).map(k=>[cats[k],(byCat[k]||0)/TRM,act[k]||0]),['Plata libre (antojos + imprevistos)',LIB,t.over+t.aSpent,'a']];
+ const sb=rows.reduce((a,r)=>a+r[1],0);
+ $('sTab').tHead.innerHTML='<tr><th>Concepto</th><th class="n">Presupuesto</th><th class="n">Real</th></tr>';
+ $('sTab').tBodies[0].innerHTML=rows.map(r=>`<tr class="${r[3]||''}"><td>${r[0]}</td><td class="n">${usd(Math.round(r[1]))}</td><td class="n">${usd(Math.round(r[2]))}</td></tr>`).join('')+`<tr class="k"><td>Total</td><td class="n">${usd(Math.round(sb))}</td><td class="n"></td></tr>`;
+ const nums=document.querySelectorAll('#sTab td.n');
+ $('sSide').innerHTML=`<div class="box ${(LIB-t.over-t.aSpent)<0?'warn':''}"><h3>Cómo van</h3><p style="margin:0">${Math.abs(t.over)<0.5?'Van justo en lo presupuestado.':t.over>0?`Se han pasado <b>${usd(Math.round(t.over))}</b> en total.`:`Han ahorrado <b>${usd(Math.round(-t.over))}</b> en total.`} Quedan <b>${usd(Math.round(LIB-t.over-t.aSpent))}</b> de plata libre de ${usd(Math.round(LIB))}.</p></div>
+ <div class="box warn"><h3>Pendiente</h3><ul>
+ <li><b>Ya disponible:</b> imprimir documentos y etiquetas de maletas del crucero en la app de Celebrity.</li>
+ <li>Avisar al banco y llevar $150–200 en efectivo.</li>
+ <li>Instalar las eSIM de Nomad en los 3 celulares antes de salir (con wifi).</li></ul></div>
+ <div class="box"><h3>Compras por persona</h3><ul>${people.map(([p,n])=>`<li>${n}: ${usd(Math.round(pTotal(p)))} de ${usd(Math.round(PP))}</li>`).join('')}</ul></div>
+ <div class="box"><h3>Plata libre</h3><p style="margin:0">Arranca en <b>${usd(Math.round(LIB/days.length/4))}</b> por persona al día. Lo que ahorren en Ubers, comidas o compras, y lo que no gasten un día, se suma a la bolsa y se reparte en los días que faltan. Lo que se pasen, se resta.</p></div>
+ <div class="box"><h3>Reservas</h3><ul>
+ <li>Wyndham: 6956024199093364059</li><li>Crucero: #4220735 y #4207298</li><li>Wifi: #269654393</li><li>DoubleTree: 82282971</li><li>Croydon: Despegar</li></ul></div>
+ <p class="note" id="sync"></p>`;
+ syncNote();
+}
+let syncMsg='Cargando gastos guardados…';
+function syncNote(){const e=$('sync');if(e)e.textContent=syncMsg}
+function refresh(){const d=days.find(x=>x.id===cur);if(d){const a=document.activeElement;if(a&&a.closest&&a.closest('.pc')){paintDay(d);paintCol()}else if(a&&a.dataset&&a.dataset.k){paintDay(d);const n=$(a.id);n&&n!==a&&n.focus()}else showDay(d)}else showSum()}
+
+function saveVal(k,v){
+ if(v==null)delete real[k];else real[k]=v;
+ try{localStorage.setItem('realUSD',JSON.stringify(real))}catch(e){}
+ if(db){const ref=db.doc('real/'+k);(v==null?ref.delete():ref.set({v,t:Date.now()})).catch(()=>{syncMsg='No se pudo guardar en la nube; quedó en este celular.';syncNote()})}
+}
+document.addEventListener('change',e=>{
+ const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+ const raw=e.target.value.trim();const v=raw===''?null:Math.max(0,Math.round(parseFloat(raw.replace(',','.'))*100)/100);
+ if(raw!==''&&isNaN(v))return;
+ saveVal(k,v);
+ const d=days.find(x=>x.id===cur);if(d){paintDay(d);paintCol()}
+});
+
+function go(id){
+ cur=id;const d=days.find(x=>x.id===id);
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ d?showDay(d):showSum();
+ const b=$('b-'+id);b&&b.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.id}});
+function route(){
+ let id=location.hash.slice(1);
+ if(!days.some(d=>d.id===id)&&id!=='resumen'){
+  const t=new Date();const y=t.getFullYear(),m=t.getMonth(),dd=t.getDate();
+  id=(y===2027&&m===0&&dd>=21&&dd<=29)?'d'+dd:'d21';
+ }
+ go(id);
+}
+addEventListener('hashchange',route);
+route();
+(async()=>{
+ const timer=setTimeout(()=>{syncMsg='Sin conexión a la nube: los gastos se guardan solo en este celular.';syncNote()},10000);
+ try{
+  db=window.claude&&window.claude.use?await window.claude.use('db'):null;
+  if(!db){clearTimeout(timer);syncMsg='Los gastos se guardan solo en este celular.';syncNote();return}
+  db.collection('compras').onSnapshot(q=>{
+   const m={};q.docs.forEach(x=>{const v=x.data();m[x.id]={items:Array.isArray(v.items)?v.items.filter(y=>typeof y.v==='number').map(y=>({v:y.v,n:String(y.n||'').slice(0,40),t:y.t})):[],total:typeof v.total==='number'?v.total:null}});
+   if(!q.metadata||!q.metadata.fromCache||q.docs.length){
+    Object.keys(compras).forEach(k=>{if(!m[k]&&!q.metadata?.fromCache){m[k]=compras[k];const c=compras[k];db.doc('compras/'+k).set({items:c.items||[],total:c.total??null,t:Date.now()}).catch(()=>{})}});
+    compras=m;try{localStorage.setItem('comprasUSD',JSON.stringify(compras))}catch(e){}
+   }
+   refresh();
+  },()=>{});
+  db.collection('real').onSnapshot(q=>{
+   clearTimeout(timer);
+   const m={};q.docs.forEach(x=>{const v=x.data().v;if(typeof v==='number')m[x.id]=v});
+   if(!q.metadata||!q.metadata.fromCache||q.docs.length){
+    // lo de la nube manda; lo que solo está en este celular se sube
+    Object.keys(real).forEach(k=>{if(m[k]==null&&!q.metadata?.fromCache){db.doc('real/'+k).set({v:real[k],t:Date.now()}).catch(()=>{});m[k]=real[k]}});
+    real=m;try{localStorage.setItem('realUSD',JSON.stringify(real))}catch(e){}
+   }
+   syncMsg='Gastos guardados en la nube: se ven igual en cualquier celular donde abran esta página.';
+   refresh();
+  },()=>{clearTimeout(timer);syncMsg='No se pudo conectar: los gastos se guardan solo en este celular.';syncNote()});
+ }catch(e){clearTimeout(timer);syncMsg='Los gastos se guardan solo en este celular.';syncNote()}
+})();
+}
+</script>
+</body>
+</html>
